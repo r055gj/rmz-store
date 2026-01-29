@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>صفحة التاجر</title>
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #f4f4f9;
+      color: #333;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #2c5364;
+      color: #fff;
+    }
+    td.invoice {
+      color: #ffd700;
+      font-weight: bold;
+    }
+    button {
+      background: #2c5364;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #203a43; }
+  </style>
+</head>
+<body>
+
+<h1>لوحة تحكم التاجر</h1>
+
+<table id="ordersTable">
+  <tr>
+    <th>رقم الفاتورة</th>
+    <th>اسم المنتج</th>
+    <th>السعر</th>
+  </tr>
+</table>
+
+<script>
+  // استدعاء الطلبات من LocalStorage
+  const ordersTable = document.getElementById('ordersTable');
+  const orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+  orders.forEach(order => {
+    const row = ordersTable.insertRow();
+    const cell1 = row.insertCell(0);
+    const cell2 = row.insertCell(1);
+    const cell3 = row.insertCell(2);
+
+    cell1.innerHTML = `<span class="invoice">${order.invoice}</span>`;
+    cell2.textContent = order.product;
+    cell3.textContent = order.price + ' ر.س';
+  });
+</script>
+
+</body>
+</html>
